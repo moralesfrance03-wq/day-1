@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samurai X</title>
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+</head>
+<body>
+
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <img src="images/logo-removebg-preview.png" alt="Dawg Multiverse Logo">
+    </a>
+    <ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="map.html">Map</a></li>
+    </ul>
+  </nav>
+
+  <section class="gallery">
+   
+
+    <div class="gallery-grid">
+      <img src="images/KENSHIN.jpg"   alt="Kenshin"   class="scroll-animate" onclick="openLightbox(this.src, this.alt)">
+      <img src="images/KOURU.jpg"     alt="Kaoru"    class="scroll-animate" onclick="openLightbox(this.src, this.alt)">
+      <img src="images/SANOSUKE.jpg"  alt="Sanosuke" class="scroll-animate" onclick="openLightbox(this.src, this.alt)">
+      <img src="images/YAHIKO.jpg"    alt="Yahiko"   class="scroll-animate" onclick="openLightbox(this.src, this.alt)">
+    </div>
+  </section>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="close" aria-label="Close">&times;</span>
+    <img id="lightbox-img" src="" alt="Expanded view">
+    <p id="lightbox-caption"></p>
+  </div>
+
+
+  <script>
+    function openLightbox(src, caption = "") {
+      const lightbox = document.getElementById("lightbox");
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox-caption").innerText = caption;
+      lightbox.style.display = "flex";
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").style.display = "none";
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    
+    document.addEventListener("DOMContentLoaded", () => {
+      const elements = document.querySelectorAll(".scroll-animate");
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+
+      elements.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>

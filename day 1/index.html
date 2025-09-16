@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Samurai X</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Roboto:700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="captcha-modal" class="modal-overlay">
+    <div class="captcha-box">
+      <h2>Drag the ⭐ into the box to verify:</h2>
+
+      <div class="draggable-items">
+        <div class="draggable" draggable="true" id="star">⭐</div>
+        <div class="draggable" draggable="true">🍎</div>
+        <div class="draggable" draggable="true">🐱</div>
+      </div>
+
+      <div class="drop-zone" id="dropZone">Drop here</div>
+      <p id="captcha-status"></p>
+    </div>
+  </div>
+
+ 
+  <div class="wrapper" id="main-content" style="display: none;">
+
+    <div class="navbar">
+      <a href="index.html" class="logo">
+        <img src="images/logo-removebg-preview.png" alt="Logo" />
+      </a>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="map.html">Map</a></li>
+      </ul>
+    </div>
+
+    <div class="center">
+      <h1>Welcome to Samurai X</h1>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

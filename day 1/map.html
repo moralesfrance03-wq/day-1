@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Samurai X</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Roboto:700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="map.css" />
+</head>
+<body>
+
+    <div class="wrapper">
+
+        <div class="navbar">
+            <a href="index.html" class="logo">
+                <img src="images/logo-removebg-preview.png" alt="Logo" />
+            </a>
+            <ul>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="map.html">Map</a></li>
+            </ul>
+        </div>
+
+        <div class="center">
+            <img src="images/a-more-accurate-kenshi-map-v0-r9hx585v2vdb1.webp" 
+                 alt="About Image" 
+                 class="about-photo" 
+                 id="lightboxImage" /> 
+            <p class="about-text">
+              Rurouni Kenshin MAP
+            </p>
+        </div>
+
+        <div id="lightboxOverlay" class="lightbox-overlay">
+            <img src="images/a-more-accurate-kenshi-map-v0-r9hx585v2vdb1.webp" alt="Full Size" class="lightbox-img" />
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const lightboxImage = document.getElementById("lightboxImage");
+            const lightboxOverlay = document.getElementById("lightboxOverlay");
+
+            lightboxImage.addEventListener("click", function () {
+                lightboxOverlay.style.display = "flex";
+            });
+
+            lightboxOverlay.addEventListener("click", function (event) {
+                if (event.target === lightboxOverlay) {
+                    lightboxOverlay.style.display = "none";
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
